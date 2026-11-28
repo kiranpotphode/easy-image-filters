@@ -253,6 +253,6 @@ class FilterPageTest extends WP_UnitTestCase {
 		$this->admin->enqueue_scripts( 'media_page_easy-image-filters-page' );
 		$this->assertTrue( wp_script_is( 'easy-image-filters', 'enqueued' ) );
 		$this->assertTrue( wp_script_is( 'caman-js', 'enqueued' ) );
-		$this->assertStringContainsString( 'eif_ajax_nonce', (string) wp_scripts()->get_data( 'easy-image-filters', 'data' ) );
+		$this->assertStringContainsString( 'ajaxNonce', (string) wp_scripts()->get_data( 'easy-image-filters', 'data' ) );
 	}
 }

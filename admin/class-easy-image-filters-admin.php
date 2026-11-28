@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -55,14 +54,13 @@ class Easy_Image_Filters_Admin {
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
-	 * @param      string    $plugin_name       The name of this plugin.
-	 * @param      string    $version    The version of this plugin.
+	 * @param      string $plugin_name       The name of this plugin.
+	 * @param      string $version    The version of this plugin.
 	 */
 	public function __construct( $plugin_name, $version ) {
 
 		$this->plugin_name = $plugin_name;
-		$this->version = $version;
-
+		$this->version     = $version;
 	}
 
 	/**
@@ -112,10 +110,10 @@ class Easy_Image_Filters_Admin {
 
 		wp_localize_script(
 			$this->plugin_name,
-			'eif_js_obj',
+			'easyImageFilters',
 			array(
-				'eif_ajax_nonce' => wp_create_nonce( 'eif-ajax-nonce' ),
-				'save_error'     => __( 'The image could not be saved. Please try again.', 'easy-image-filters' ),
+				'ajaxNonce' => wp_create_nonce( 'eif-ajax-nonce' ),
+				'saveError' => __( 'The image could not be saved. Please try again.', 'easy-image-filters' ),
 			)
 		);
 	}

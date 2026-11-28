@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The plugin bootstrap file
  *
@@ -38,7 +37,7 @@ define( 'EASY_IMAGE_FILTERS_VERSION', '1.0.3' );
  * The code that runs during plugin activation.
  * This action is documented in includes/class-easy-image-filters-activator.php
  */
-function activate_easy_image_filters() {
+function easy_image_filters_activate() {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/class-easy-image-filters-activator.php';
 	Easy_Image_Filters_Activator::activate();
 }
@@ -47,17 +46,17 @@ function activate_easy_image_filters() {
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-easy-image-filters-deactivator.php
  */
-function deactivate_easy_image_filters() {
+function easy_image_filters_deactivate() {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/class-easy-image-filters-deactivator.php';
 	Easy_Image_Filters_Deactivator::deactivate();
 }
 
-register_activation_hook( __FILE__, 'activate_easy_image_filters' );
-register_deactivation_hook( __FILE__, 'deactivate_easy_image_filters' );
+register_activation_hook( __FILE__, 'easy_image_filters_activate' );
+register_deactivation_hook( __FILE__, 'easy_image_filters_deactivate' );
 
 /**
- * The core plugin class that is used to define internationalization,
- * admin-specific hooks, and public-facing site hooks.
+ * The core plugin class that is used to define internationalization and
+ * admin-specific hooks.
  */
 require plugin_dir_path( __FILE__ ) . 'includes/class-easy-image-filters.php';
 
@@ -70,10 +69,9 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-easy-image-filters.php';
  *
  * @since    1.0.0
  */
-function run_easy_image_filters() {
+function easy_image_filters_run() {
 
 	$plugin = new Easy_Image_Filters();
 	$plugin->run();
-
 }
-run_easy_image_filters();
+easy_image_filters_run();

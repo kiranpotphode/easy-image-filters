@@ -7,6 +7,8 @@
 	<exclude-pattern>/artifacts/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/vendor/*</exclude-pattern>
+	<!-- Hidden folders hold local tooling and editor settings, not plugin code. -->
+	<exclude-pattern>/\.[^/]+/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="basepath" value="."/>

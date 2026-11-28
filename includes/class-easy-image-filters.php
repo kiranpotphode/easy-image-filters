@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The file that defines the core plugin class
  *
@@ -72,7 +71,6 @@ class Easy_Image_Filters {
 		$this->load_dependencies();
 		$this->set_locale();
 		$this->define_admin_hooks();
-
 	}
 
 	/**
@@ -81,9 +79,9 @@ class Easy_Image_Filters {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Easy_Image_Filters_Loader. Orchestrates the hooks of the plugin.
-	 * - Easy_Image_Filters_i18n. Defines internationalization functionality.
+	 * - Easy_Image_Filters_I18n. Defines internationalization functionality.
 	 * - Easy_Image_Filters_Admin. Defines all hooks for the admin area.
-		 *
+	 *
 	 * Create an instance of the loader which will be used to register the hooks
 	 * with WordPress.
 	 *
@@ -96,28 +94,26 @@ class Easy_Image_Filters {
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-easy-image-filters-loader.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-easy-image-filters-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-easy-image-filters-i18n.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-easy-image-filters-i18n.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-easy-image-filters-admin.php';
-
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-easy-image-filters-admin.php';
 
 		$this->loader = new Easy_Image_Filters_Loader();
-
 	}
 
 	/**
 	 * Define the locale for this plugin for internationalization.
 	 *
-	 * Uses the Easy_Image_Filters_i18n class in order to set the domain and to register the hook
+	 * Uses the Easy_Image_Filters_I18n class in order to set the domain and to register the hook
 	 * with WordPress.
 	 *
 	 * @since    1.0.0
@@ -125,10 +121,9 @@ class Easy_Image_Filters {
 	 */
 	private function set_locale() {
 
-		$plugin_i18n = new Easy_Image_Filters_i18n();
+		$plugin_i18n = new Easy_Image_Filters_I18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -144,10 +139,9 @@ class Easy_Image_Filters {
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
-		$this->loader->add_action( 'attachment_fields_to_edit', $plugin_admin, 'easy_image_filters_attachment_fields_to_edit',10, 2 );
+		$this->loader->add_action( 'attachment_fields_to_edit', $plugin_admin, 'easy_image_filters_attachment_fields_to_edit', 10, 2 );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'easy_image_filters_admin_menu' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'init' );
-
 	}
 
 	/**
@@ -189,5 +183,4 @@ class Easy_Image_Filters {
 	public function get_version() {
 		return $this->version;
 	}
-
 }

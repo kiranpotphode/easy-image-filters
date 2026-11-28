@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Define the internationalization functionality
  *
@@ -24,7 +23,7 @@
  * @subpackage Easy_Image_Filters/includes
  * @author     Kiran Potphode <kiranpotphode15@gmail.com>
  */
-class Easy_Image_Filters_i18n {
+class Easy_Image_Filters_I18n {
 
 
 	/**
@@ -39,9 +38,5 @@ class Easy_Image_Filters_i18n {
 			false,
 			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
 		);
-
 	}
-
-
-
 }
