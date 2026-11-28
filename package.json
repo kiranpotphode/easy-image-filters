@@ -1,6 +1,6 @@
 {
 	"name": "easy-image-filters",
-	"version": "1.0.3",
+	"version": "1.1.0-beta.1",
 	"private": true,
 	"description": "Add filters and effects to Media Library images and save the result as a new image.",
 	"license": "GPL-2.0-or-later",

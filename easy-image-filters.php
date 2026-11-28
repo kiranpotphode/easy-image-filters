@@ -15,7 +15,7 @@
  * Plugin Name:       Easy Image Filters
  * Plugin URI:        https://wordpress.org/plugins/easy-image-filters
  * Description:       Apply filters and effects to Media Library images and save the result as a new image, without changing the original.
- * Version:           1.0.3
+ * Version:           1.1.0-beta.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Kiran Potphode
@@ -33,7 +33,7 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * Plugin version; keep it equal to the header's Version (the release workflow checks).
  */
-define( 'EASY_IMAGE_FILTERS_VERSION', '1.0.3' );
+define( 'EASY_IMAGE_FILTERS_VERSION', '1.1.0-beta.1' );
 
 /**
  * The code that runs during plugin activation.
