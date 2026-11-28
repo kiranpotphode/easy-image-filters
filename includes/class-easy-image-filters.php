@@ -15,7 +15,7 @@
 /**
  * The core plugin class.
  *
- * This is used to define internationalization and admin-specific hooks.
+ * This is used to define admin-specific hooks.
  *
  * Also maintains the unique identifier of this plugin as well as the current
  * version of the plugin.
@@ -59,7 +59,8 @@ class Easy_Image_Filters {
 	 * Define the core functionality of the plugin.
 	 *
 	 * Set the plugin name and the plugin version that can be used throughout the plugin.
-	 * Load the dependencies, define the locale, and set the hooks for the admin area.
+	 * Load the dependencies and set the hooks for the admin area. Translations are loaded by
+	 * WordPress itself (WordPress.org language packs, text domain `easy-image-filters`).
 	 *
 	 * @since    1.0.0
 	 */
@@ -69,7 +70,6 @@ class Easy_Image_Filters {
 		$this->version     = EASY_IMAGE_FILTERS_VERSION;
 
 		$this->load_dependencies();
-		$this->set_locale();
 		$this->define_admin_hooks();
 	}
 
@@ -79,7 +79,6 @@ class Easy_Image_Filters {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Easy_Image_Filters_Loader. Orchestrates the hooks of the plugin.
-	 * - Easy_Image_Filters_I18n. Defines internationalization functionality.
 	 * - Easy_Image_Filters_Admin. Defines all hooks for the admin area.
 	 *
 	 * Create an instance of the loader which will be used to register the hooks
@@ -97,33 +96,11 @@ class Easy_Image_Filters {
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-easy-image-filters-loader.php';
 
 		/**
-		 * The class responsible for defining internationalization functionality
-		 * of the plugin.
-		 */
-		require_once plugin_dir_path( __DIR__ ) . 'includes/class-easy-image-filters-i18n.php';
-
-		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'admin/class-easy-image-filters-admin.php';
 
 		$this->loader = new Easy_Image_Filters_Loader();
-	}
-
-	/**
-	 * Define the locale for this plugin for internationalization.
-	 *
-	 * Uses the Easy_Image_Filters_I18n class in order to set the domain and to register the hook
-	 * with WordPress.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 */
-	private function set_locale() {
-
-		$plugin_i18n = new Easy_Image_Filters_I18n();
-
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 	}
 
 	/**

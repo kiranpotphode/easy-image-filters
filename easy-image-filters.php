@@ -14,11 +14,13 @@
  * @wordpress-plugin
  * Plugin Name:       Easy Image Filters
  * Plugin URI:        https://wordpress.org/plugins/easy-image-filters
- * Description:       Add cool filters and effects to images without leaving site admin screen. Save new image without loosing original.
+ * Description:       Apply filters and effects to Media Library images and save the result as a new image, without changing the original.
  * Version:           1.0.3
+ * Requires at least: 6.6
+ * Requires PHP:      7.4
  * Author:            Kiran Potphode
- * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       easy-image-filters
  * Domain Path:       /languages
  */
