@@ -20,7 +20,8 @@
 <div class="wrap" id="eif-wrap"><div id="icon-tools" class="icon32"></div>
 	<h1><?php _e("Easy Image Filters", "easy-image-filters"); ?></h1>
 	<div id="eif-image-wrapper">
-		<canvas id="eif-image" data-img="<?php echo wp_get_attachment_url( $_GET['attachment_id'] );	?>">
+		<?php $easy_image_filters_attachment_id = absint( wp_unslash( $_GET['attachment_id'] ) ); ?>
+		<canvas id="eif-image" data-img="<?php echo esc_url( wp_get_attachment_url( $easy_image_filters_attachment_id ) ); ?>" data-attachment-id="<?php echo esc_attr( $easy_image_filters_attachment_id ); ?>" data-mime="<?php echo esc_attr( get_post_mime_type( $easy_image_filters_attachment_id ) ); ?>">
 		</canvas>
 		<div id="eif-loader" class="mdl-progress mdl-js-progress mdl-progress__indeterminate"></div>
 		<div id="eif-controls">

@@ -126,36 +126,51 @@
 			$( '#eif-save' ).on(
 				'click',
 				function(){
+					var $image = $( '#eif-image' );
+					// Save in the source's own format: JPEG stays JPEG, PNG stays PNG.
+					var eif_type = 'image/jpeg' === $image.data( 'mime' ) ? 'jpeg' : 'png';
+
+					var eif_save_failed = function( response ) {
+						$( '#eif-loader' ).hide();
+						var message = response && response.data && 'string' === typeof response.data.message
+							? response.data.message
+							: eif_js_obj.save_error;
+						// alert() shows plain text only.
+						window.alert( message );
+					};
+
 					Caman(
 						"#eif-image",
 						eif_img,
 						function () {
 
-							var image = this.toBase64();
+							var image = this.toBase64( eif_type );
 							$( '#eif-loader' ).show();
-
-							//save To Server
 
 							var data = {
 								'action': 'eif_save_image',
-								'old_image': eif_img,
+								'attachment_id': $image.data( 'attachment-id' ),
 								'new_image': image,
 								'_nonce_check':  eif_js_obj.eif_ajax_nonce,
 							};
 
-							// since 2.8 ajaxurl is always defined in the admin header and points to admin-ajax.php
-							$.post(
-								ajaxurl,
-								data,
-								function(response) {
-
-									if ( "error" !== response ) {
-										window.location = response;
-									} else {
-
+							// ajaxurl is defined in the admin header and points to admin-ajax.php.
+							$.post( ajaxurl, data )
+								.done(
+									function( response ) {
+										// Go to the new copy in the Media Library (URL built by the server).
+										if ( response && response.success && response.data && 'string' === typeof response.data.url ) {
+											window.location.href = response.data.url;
+										} else {
+											eif_save_failed( response );
+										}
 									}
-								}
-							);
+								)
+								.fail(
+									function( xhr ) {
+										eif_save_failed( xhr.responseJSON );
+									}
+								);
 						}
 					);
 				}
