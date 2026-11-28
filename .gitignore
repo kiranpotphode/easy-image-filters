@@ -1,0 +1,14 @@
+# Local notes (not part of the plugin)
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+TODO.md
+docs/plan-*.md
+.claude/
+.cursor/
+.cursorrules
+.codex/
+.gemini/
+.github/copilot-instructions.md
+.mcp.json
