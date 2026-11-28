@@ -30,6 +30,11 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 /**
+ * Plugin version; keep it equal to the header's Version (the release workflow checks).
+ */
+define( 'EASY_IMAGE_FILTERS_VERSION', '1.0.3' );
+
+/**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-easy-image-filters-activator.php
  */

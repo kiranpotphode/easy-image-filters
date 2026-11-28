@@ -50,43 +50,43 @@ if ( ! defined( 'ABSPATH' ) ) {
 		  	<div class="title"><?php _e('Adjustments','easy-image-filters'); ?></div>
 			<div id="eif-filters">
 
-				<label><?php _e("Red","easy-image-filters"); ?>: </label>
+				<label for="eif-red"><?php _e("Red","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="red" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-red" id="eif-red"/>
 
-				<label><?php _e("Green","easy-image-filters"); ?>: </label>
+				<label for="eif-green"><?php _e("Green","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="green" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-green" id="eif-green"/>
 
-				<label><?php _e("Blue","easy-image-filters"); ?>: </label>
+				<label for="eif-blue"><?php _e("Blue","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="blue" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-blue" id="eif-blue"/>
 
-				<label><?php _e("Brightness","easy-image-filters"); ?>: </label>
+				<label for="eif-brightness"><?php _e("Brightness","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="brightness" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-brightness" id="eif-brightness"/>
 
-				<label><?php _e("Contrast","easy-image-filters"); ?>: </label>
+				<label for="eif-contrast"><?php _e("Contrast","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="contrast" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-contrast" id="eif-contrast"/>
 
-				<label><?php _e("Vibrance","easy-image-filters"); ?>: </label>
+				<label for="eif-vibrance"><?php _e("Vibrance","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="vibrance" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-vibrance" id="eif-vibrance"/>
 
-				<label><?php _e("Saturation","easy-image-filters"); ?>: </label>
+				<label for="eif-saturation"><?php _e("Saturation","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="saturation" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-saturation" id="eif-saturation"/>
 
-				<label><?php _e("Exposure","easy-image-filters"); ?>: </label>
+				<label for="eif-exposure"><?php _e("Exposure","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="exposure" class="mdl-slider mdl-js-slider" min="-100" max="100" value="0" name="eif-exposure" id="eif-exposure"/>
 
-				<label><?php _e("Hue","easy-image-filters"); ?>: </label>
+				<label for="eif-hue"><?php _e("Hue","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="hue" class="mdl-slider mdl-js-slider" min="0" max="360" value="0" name="eif-hue" id="eif-hue"/>
 
-				<label><?php _e("Sepia","easy-image-filters"); ?>: </label>
+				<label for="eif-sepia"><?php _e("Sepia","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="sepia" class="mdl-slider mdl-js-slider" min="0" max="100" value="0" name="eif-sepia" id="eif-sepia"/>
 
-				<label><?php _e("Gamma","easy-image-filters"); ?>: </label>
+				<label for="eif-gamma"><?php _e("Gamma","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="gamma" class="mdl-slider mdl-js-slider" min="0" max="4" value="0" step='0.1' name="eif-gamma" id="eif-gamma"/>
 
-				<label><?php _e("Noise","easy-image-filters"); ?>: </label>
+				<label for="eif-noise"><?php _e("Noise","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="noise" class="mdl-slider mdl-js-slider" min="0" max="100" value="0" name="eif-noise" id="eif-noise"/>
 
-				<label><?php _e("Clip","easy-image-filters"); ?>: </label>
+				<label for="eif-clip"><?php _e("Clip","easy-image-filters"); ?>: </label>
 				<input type="range" data-filter="clip" class="mdl-slider mdl-js-slider" class="mdl-slider mdl-js-slider" min="0" max="100" value="0" name="eif-clip" id="eif-clip"/>
 
 			</div>

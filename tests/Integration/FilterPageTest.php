@@ -184,6 +184,31 @@ class FilterPageTest extends WP_UnitTestCase {
 		$this->assertSame( $allowed, null === $died );
 	}
 
+	public function test_page_has_a_title() {
+		wp_set_current_user( self::$users['author'] );
+		$_GET['attachment_id'] = (string) self::$attachments['png'];
+		$GLOBALS['title']      = null;
+
+		$this->admin->load_page();
+
+		$this->assertSame( 'Easy Image Filters', $GLOBALS['title'] );
+	}
+
+	public function test_slider_labels_name_their_inputs() {
+		wp_set_current_user( self::$users['author'] );
+		$_GET['attachment_id'] = (string) self::$attachments['png'];
+
+		ob_start();
+		$this->admin->easy_image_filters_page_callback();
+		$html = ob_get_clean();
+
+		preg_match_all( '/<input type="range"[^>]*\bid="([^"]+)"/', $html, $inputs );
+		$this->assertNotEmpty( $inputs[1] );
+		foreach ( $inputs[1] as $id ) {
+			$this->assertStringContainsString( '<label for="' . $id . '">', $html, "No label for #$id" );
+		}
+	}
+
 	public function test_page_without_an_image_asks_to_choose_one() {
 		wp_set_current_user( self::$users['author'] );
 

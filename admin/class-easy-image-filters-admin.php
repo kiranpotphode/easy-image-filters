@@ -206,11 +206,16 @@ class Easy_Image_Filters_Admin {
 	}
 
 	/**
-	 * Before the filter page loads: stop if the requested image can't be filtered by this user.
+	 * Before the filter page loads: set its title, and stop if the requested image can't be filtered
+	 * by this user.
 	 *
 	 * @since 1.1.0
 	 */
 	public function load_page() {
+		// The page has no menu entry, so core can't find its title; without one, admin-header.php
+		// passes null to strip_tags() (deprecated since PHP 8.1).
+		$GLOBALS['title'] = __( 'Easy Image Filters', 'easy-image-filters' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+
 		$attachment_id = self::requested_attachment_id();
 
 		if ( $attachment_id && ! self::user_can_filter( $attachment_id ) ) {
