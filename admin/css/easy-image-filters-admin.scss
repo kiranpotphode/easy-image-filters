@@ -43,6 +43,12 @@
 		button {
 			margin: 5px;
 		}
+
+		/* Material pink A700: white text meets WCAG AA contrast. */
+		.eif-preset-button {
+			background-color: #c51162;
+			color: #fff;
+		}
 	}
 
 	#eif-filters {

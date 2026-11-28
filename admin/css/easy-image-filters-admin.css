@@ -41,6 +41,12 @@
 	margin: 5px;
 }
 
+/* Darker accent (Material pink A700): white text meets WCAG AA contrast. */
+#eif-wrap #eif-presets .eif-preset-button {
+	background-color: #c51162;
+	color: #fff;
+}
+
 #eif-wrap #eif-filters label {
 	display: inline-block;
 	font-weight: 700;
