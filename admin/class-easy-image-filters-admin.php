@@ -66,111 +66,175 @@ class Easy_Image_Filters_Admin {
 	}
 
 	/**
-	 * Register the stylesheets for the admin area.
+	 * Slug of the (hidden) filter page under Media.
+	 *
+	 * @since 1.1.0
+	 */
+	const PAGE_SLUG = 'easy-image-filters-page';
+
+	/**
+	 * Hook suffix of the filter page, or false when the current user can't open it.
+	 *
+	 * @since 1.1.0
+	 * @var string|false
+	 */
+	private $page_hook = false;
+
+	/**
+	 * Register the stylesheets for the filter page.
 	 *
 	 * @since    1.0.0
+	 * @param string $hook_suffix Current admin page.
 	 */
-	public function enqueue_styles() {
+	public function enqueue_styles( $hook_suffix ) {
+		if ( ! $this->is_filter_page_for_allowed_image( $hook_suffix ) ) {
+			return;
+		}
 
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Easy_Image_Filters_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Easy_Image_Filters_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		 global $pagenow, $typenow;
-
-		 if( $pagenow === 'upload.php' ){
-
-			if( isset( $_GET['page'] ) && 'easy-image-filters-page' == $_GET['page'] ){
-				wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/easy-image-filters-admin.css', array(), $this->version, 'all' );
-				wp_enqueue_style( 'material-css', plugin_dir_url( __FILE__ ) . 'css/material.min.css', array(), $this->version, 'all' );
-			}
-
-		 }
-
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/easy-image-filters-admin.css', array(), $this->version, 'all' );
+		wp_enqueue_style( 'material-css', plugin_dir_url( __FILE__ ) . 'css/material.min.css', array(), $this->version, 'all' );
 	}
 
 	/**
-	 * Register the JavaScript for the admin area.
+	 * Register the JavaScript for the filter page.
 	 *
 	 * @since    1.0.0
+	 * @param string $hook_suffix Current admin page.
 	 */
-	public function enqueue_scripts() {
-
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Easy_Image_Filters_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Easy_Image_Filters_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
-
-		global $pagenow, $typenow;
-
-		if( $pagenow === 'upload.php' ){
-
-			if( isset( $_GET['page'] ) && 'easy-image-filters-page' == $_GET['page'] ){
-				wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/easy-image-filters-admin.js', array( 'jquery' ), $this->version, false );
-				wp_enqueue_script( 'caman-js', plugin_dir_url( __FILE__ ) . 'js/caman.full.min.js', array( 'jquery' ), $this->version, true );
-				wp_enqueue_script( 'material-js', plugin_dir_url( __FILE__ ) . 'js/material.min.js', array( 'jquery' ), $this->version, false );
-
-				$translation_array = array(
-					'eif_ajax_nonce' => wp_create_nonce( 'eif-ajax-nonce' ),
-					'save_error'     => __( 'The image could not be saved. Please try again.', 'easy-image-filters' ),
-				);
-
-				wp_localize_script( $this->plugin_name, 'eif_js_obj', $translation_array );
-			}
-
+	public function enqueue_scripts( $hook_suffix ) {
+		if ( ! $this->is_filter_page_for_allowed_image( $hook_suffix ) ) {
+			return;
 		}
 
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/easy-image-filters-admin.js', array( 'jquery' ), $this->version, false );
+		wp_enqueue_script( 'caman-js', plugin_dir_url( __FILE__ ) . 'js/caman.full.min.js', array( 'jquery' ), $this->version, true );
+		wp_enqueue_script( 'material-js', plugin_dir_url( __FILE__ ) . 'js/material.min.js', array( 'jquery' ), $this->version, false );
+
+		wp_localize_script(
+			$this->plugin_name,
+			'eif_js_obj',
+			array(
+				'eif_ajax_nonce' => wp_create_nonce( 'eif-ajax-nonce' ),
+				'save_error'     => __( 'The image could not be saved. Please try again.', 'easy-image-filters' ),
+			)
+		);
 	}
 
 	/**
-	 * Init
+	 * Whether this is the filter page, opened for an image the current user may filter.
+	 *
+	 * @since 1.1.0
+	 * @param string $hook_suffix Current admin page.
+	 * @return bool
 	 */
-	public function init(){
-		add_action('wp_ajax_eif_save_image', array( $this,'easy_image_filters_save_image_ajax_callback') );
+	private function is_filter_page_for_allowed_image( $hook_suffix ) {
+		return $this->page_hook
+			&& $hook_suffix === $this->page_hook
+			&& self::user_can_filter( self::requested_attachment_id() );
 	}
 
 	/**
-	 * attachment_fields_to_edit
+	 * The attachment ID in the filter page's URL (0 when there is none).
+	 *
+	 * @since 1.1.0
+	 * @return int
 	 */
-	public function easy_image_filters_attachment_fields_to_edit( $form_fields, $post ){
-		if( $post->post_mime_type == 'image/jpeg' || $post->post_mime_type == 'image/jpg' || $post->post_mime_type == 'image/png' ){
-			$form_fields['eif-apply-filter-sbutton'] = array(
-				'label' => __('Add Image effects', 'easy-image-filters'),
-				'input' => 'html',
-				'helps' => __('Apply filter effects to image.', 'easy-image-filters'),
-				'html' => '<a class="button easy-image-filters-button" href="'.admin_url('upload.php?page=easy-image-filters-page').'&attachment_id='.$post->ID.'">'.__('Add','easy-image-filters').'</a>',
-			);
+	private static function requested_attachment_id() {
+		// Read-only page parameter (which image to show), checked with user_can_filter(); no nonce needed.
+		if ( ! isset( $_GET['attachment_id'] ) || ! is_scalar( $_GET['attachment_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return 0;
 		}
+		return absint( wp_unslash( $_GET['attachment_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+
+	/**
+	 * Register the AJAX handler.
+	 */
+	public function init() {
+		add_action( 'wp_ajax_eif_save_image', array( $this, 'easy_image_filters_save_image_ajax_callback' ) );
+	}
+
+	/**
+	 * Add the "Add Image effects" field to the attachment screens, for images the user may filter.
+	 *
+	 * @param array   $form_fields Attachment form fields.
+	 * @param WP_Post $post        Attachment.
+	 * @return array
+	 */
+	public function easy_image_filters_attachment_fields_to_edit( $form_fields, $post ) {
+		if ( ! $post instanceof WP_Post || ! self::user_can_filter( $post->ID ) ) {
+			return $form_fields;
+		}
+
+		$url = add_query_arg(
+			array(
+				'page'          => self::PAGE_SLUG,
+				'attachment_id' => $post->ID,
+			),
+			admin_url( 'upload.php' )
+		);
+
+		$form_fields['eif-apply-filter-sbutton'] = array(
+			'label' => __( 'Add Image effects', 'easy-image-filters' ),
+			'input' => 'html',
+			'helps' => __( 'Apply filter effects to image.', 'easy-image-filters' ),
+			'html'  => '<a class="button easy-image-filters-button" href="' . esc_url( $url ) . '">' . esc_html__( 'Add', 'easy-image-filters' ) . '</a>',
+		);
+
 		return $form_fields;
 	}
 
 	/**
+	 * Register the filter page under Media, without a menu entry.
 	 *
+	 * Users who can upload files may open it; each image is checked when the page loads.
 	 */
-	public function easy_image_filters_admin_menu(){
-		add_submenu_page( 'upload.php', __('Easy Image Filters', 'easy-image-filters'), __('Easy Image Filters','easy-image-filters'), 'manage_options', 'easy-image-filters-page', array($this, 'easy_image_filters_page_callback') );
-		remove_submenu_page( 'upload.php', 'easy-image-filters-page' );
+	public function easy_image_filters_admin_menu() {
+		$this->page_hook = add_submenu_page(
+			'upload.php',
+			__( 'Easy Image Filters', 'easy-image-filters' ),
+			__( 'Easy Image Filters', 'easy-image-filters' ),
+			'upload_files',
+			self::PAGE_SLUG,
+			array( $this, 'easy_image_filters_page_callback' )
+		);
+		remove_submenu_page( 'upload.php', self::PAGE_SLUG );
+
+		if ( $this->page_hook ) {
+			add_action( 'load-' . $this->page_hook, array( $this, 'load_page' ) );
+		}
 	}
 
+	/**
+	 * Before the filter page loads: stop if the requested image can't be filtered by this user.
+	 *
+	 * @since 1.1.0
+	 */
+	public function load_page() {
+		$attachment_id = self::requested_attachment_id();
+
+		if ( $attachment_id && ! self::user_can_filter( $attachment_id ) ) {
+			wp_die(
+				esc_html__( 'Sorry, you are not allowed to apply filters to this image.', 'easy-image-filters' ),
+				'',
+				array(
+					'response'  => 403,
+					'back_link' => true,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Render the filter page.
+	 */
 	public function easy_image_filters_page_callback() {
+		$attachment_id = self::requested_attachment_id();
 
-		require_once plugin_dir_path( __FILE__ ) . 'partials/easy-image-filters-admin-display.php';
+		// load_page() has stopped for images this user can't filter; check again in case it didn't run.
+		$easy_image_filters_attachment_id = self::user_can_filter( $attachment_id ) ? $attachment_id : 0;
 
+		require plugin_dir_path( __FILE__ ) . 'partials/easy-image-filters-admin-display.php';
 	}
 
 	/**

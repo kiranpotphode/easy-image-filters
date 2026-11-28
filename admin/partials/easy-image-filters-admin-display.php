@@ -10,17 +10,24 @@
  *
  * @package    Easy_Image_Filters
  * @subpackage Easy_Image_Filters/admin/partials
+ *
+ * @var int $easy_image_filters_attachment_id Image to filter, already checked with
+ *                                            Easy_Image_Filters_Admin::user_can_filter(); 0 when none.
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
-<?php if( !isset( $_GET['attachment_id'] ) || $_GET['attachment_id']=='' ){ ?>
-				<h1><?php _e("Please select image to apply filters.","easy-image-filters"); ?></h1>
-			<?php }else{
-?>
-<!-- This file should primarily consist of HTML with a little bit of PHP. -->
+<?php if ( ! $easy_image_filters_attachment_id ) { ?>
+<div class="wrap">
+	<h1><?php esc_html_e( 'Please select image to apply filters.', 'easy-image-filters' ); ?></h1>
+	<p><a href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>"><?php esc_html_e( 'Go to the Media Library', 'easy-image-filters' ); ?></a></p>
+</div>
+<?php } else { ?>
 <div class="wrap" id="eif-wrap"><div id="icon-tools" class="icon32"></div>
 	<h1><?php _e("Easy Image Filters", "easy-image-filters"); ?></h1>
 	<div id="eif-image-wrapper">
-		<?php $easy_image_filters_attachment_id = absint( wp_unslash( $_GET['attachment_id'] ) ); ?>
 		<canvas id="eif-image" data-img="<?php echo esc_url( wp_get_attachment_url( $easy_image_filters_attachment_id ) ); ?>" data-attachment-id="<?php echo esc_attr( $easy_image_filters_attachment_id ); ?>" data-mime="<?php echo esc_attr( get_post_mime_type( $easy_image_filters_attachment_id ) ); ?>">
 		</canvas>
 		<div id="eif-loader" class="mdl-progress mdl-js-progress mdl-progress__indeterminate"></div>
