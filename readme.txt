@@ -63,8 +63,8 @@ See "Third-party libraries" below. The plugin's own source is on [GitHub](https:
 
 == Screenshots ==
 
-1. The "Add Image effects" button on the Media edit screen.
-2. The filter page with adjustments and presets.
+1. The "Add Image effects" button in the Media Library image details.
+2. The filter page with adjustments and presets, here with the Vintage preset applied.
 
 == Third-party libraries ==
 

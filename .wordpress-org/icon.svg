@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+	<defs>
+		<clipPath id="photo"><rect x="36" y="52" width="184" height="152" rx="16"/></clipPath>
+		<clipPath id="left"><rect x="0" y="0" width="128" height="256"/></clipPath>
+		<clipPath id="right"><rect x="128" y="0" width="128" height="256"/></clipPath>
+	</defs>
+	<rect width="256" height="256" rx="48" fill="#22303A"/>
+	<g clip-path="url(#photo)">
+		<g clip-path="url(#left)">
+			<rect x="36" y="52" width="184" height="152" fill="#7FD8E0"/>
+			<circle cx="90" cy="96" r="20" fill="#FFD45C"/>
+			<polygon points="36,204 36,160 92,110 136,150 172,122 220,166 220,204" fill="#2E9E6E"/>
+			<polygon points="36,204 36,182 104,146 160,178 220,160 220,204" fill="#83CE44"/>
+		</g>
+		<g clip-path="url(#right)">
+			<rect x="36" y="52" width="184" height="152" fill="#AA8AE4"/>
+			<circle cx="90" cy="96" r="20" fill="#FFE3F1"/>
+			<polygon points="36,204 36,160 92,110 136,150 172,122 220,166 220,204" fill="#6B3E8E"/>
+			<polygon points="36,204 36,182 104,146 160,178 220,160 220,204" fill="#EC63AB"/>
+		</g>
+	</g>
+	<line x1="128" y1="40" x2="128" y2="216" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+	<circle cx="128" cy="128" r="20" fill="#FFFFFF"/>
+	<path d="M118 128 l7 -7 v14 z M138 128 l-7 -7 v14 z" fill="#22303A"/>
+</svg>
