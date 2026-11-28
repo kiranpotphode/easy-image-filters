@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php: '8.3'
+          tools: composer:v2
+          coverage: none
+      - run: npm ci
+      - run: composer install --no-interaction --no-progress
+      - name: PHPCS
+        run: composer lint
+      - run: npm run lint:js
+      - run: npm run lint:css
+      # The plugin zip ships no npm or Composer packages, so dev tooling advisories only warn;
+      # Dependabot proposes the updates.
+      - name: npm audit (dev tooling)
+        run: npm audit --audit-level=high || echo "::warning title=npm audit::High or critical advisories in dev tooling, see the log of this step."
+      - name: Zip contents
+        run: |
+          npm run zip
+          unzip -Z1 easy-image-filters.zip | sort > zip-files.txt
+          cat zip-files.txt
+          if grep -Ev '^easy-image-filters/(easy-image-filters\.php|uninstall\.php|index\.php|readme\.txt|LICENSE\.txt|admin/.*|includes/.*|languages/.*)$' zip-files.txt; then
+            echo "::error::Unexpected files in the plugin zip (listed above)."
+            exit 1
+          fi
+
+  php:
+    name: PHPUnit (WordPress ${{ matrix.wp }}, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Minimum supported versions.
+          - wp: '6.6.2'
+            core: https://wordpress.org/wordpress-6.6.2.zip
+            php: '7.4'
+          - wp: latest
+            core: ''
+            php: '8.3'
+    env:
+      WP_ENV_CORE: ${{ matrix.core }}
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test-env:start
+      - name: Composer install (in the wp-env PHP)
+        run: npx wp-env run cli --config=.wp-env.test.json --env-cwd=wp-content/plugins/easy-image-filters -- composer install --no-interaction --no-progress
+      - run: npm run test:php
+
+  e2e:
+    name: End-to-end (WordPress ${{ matrix.wp }}, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wp: '6.6.2'
+            core: https://wordpress.org/wordpress-6.6.2.zip
+            php: '7.4'
+          - wp: latest
+            core: ''
+            php: '8.3'
+    env:
+      WP_ENV_CORE: ${{ matrix.core }}
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test-env:start
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-artifacts-${{ matrix.wp }}
+          path: artifacts/
+          retention-days: 7

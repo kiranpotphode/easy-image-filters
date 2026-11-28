@@ -29,6 +29,8 @@ const AUTHOR = {
  * @param {number}                          id   Attachment ID.
  */
 async function openFiltersFromMediaModal( page, id ) {
+	// Grid mode is saved per user and redirects without `item`, so set it first.
+	await page.goto( '/wp-admin/upload.php?mode=grid' );
 	await page.goto( `/wp-admin/upload.php?item=${ id }` );
 	const button = page.locator( '.media-modal .easy-image-filters-button' );
 	await expect( button ).toBeVisible();
