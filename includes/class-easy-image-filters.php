@@ -1,10 +1,9 @@
 <?php
-
 /**
  * The file that defines the core plugin class
  *
- * A class definition that includes attributes and functions used across both the
- * public-facing side of the site and the admin area.
+ * A class definition that includes attributes and functions used across the plugin.
+ * The plugin works in the admin area only.
  *
  * @link       http://kiranpotphode.com/
  * @since      1.0.0
@@ -16,8 +15,7 @@
 /**
  * The core plugin class.
  *
- * This is used to define internationalization, admin-specific hooks, and
- * public-facing site hooks.
+ * This is used to define admin-specific hooks.
  *
  * Also maintains the unique identifier of this plugin as well as the current
  * version of the plugin.
@@ -61,21 +59,18 @@ class Easy_Image_Filters {
 	 * Define the core functionality of the plugin.
 	 *
 	 * Set the plugin name and the plugin version that can be used throughout the plugin.
-	 * Load the dependencies, define the locale, and set the hooks for the admin area and
-	 * the public-facing side of the site.
+	 * Load the dependencies and set the hooks for the admin area. Translations are loaded by
+	 * WordPress itself (WordPress.org language packs, text domain `easy-image-filters`).
 	 *
 	 * @since    1.0.0
 	 */
 	public function __construct() {
 
 		$this->plugin_name = 'easy-image-filters';
-		$this->version = '1.0.2';
+		$this->version     = EASY_IMAGE_FILTERS_VERSION;
 
 		$this->load_dependencies();
-		$this->set_locale();
 		$this->define_admin_hooks();
-		$this->define_public_hooks();
-
 	}
 
 	/**
@@ -84,9 +79,7 @@ class Easy_Image_Filters {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Easy_Image_Filters_Loader. Orchestrates the hooks of the plugin.
-	 * - Easy_Image_Filters_i18n. Defines internationalization functionality.
 	 * - Easy_Image_Filters_Admin. Defines all hooks for the admin area.
-	 * - Easy_Image_Filters_Public. Defines all hooks for the public side of the site.
 	 *
 	 * Create an instance of the loader which will be used to register the hooks
 	 * with WordPress.
@@ -100,44 +93,14 @@ class Easy_Image_Filters {
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-easy-image-filters-loader.php';
-
-		/**
-		 * The class responsible for defining internationalization functionality
-		 * of the plugin.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-easy-image-filters-i18n.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-easy-image-filters-loader.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-easy-image-filters-admin.php';
-
-		/**
-		 * The class responsible for defining all actions that occur in the public-facing
-		 * side of the site.
-		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-easy-image-filters-public.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-easy-image-filters-admin.php';
 
 		$this->loader = new Easy_Image_Filters_Loader();
-
-	}
-
-	/**
-	 * Define the locale for this plugin for internationalization.
-	 *
-	 * Uses the Easy_Image_Filters_i18n class in order to set the domain and to register the hook
-	 * with WordPress.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 */
-	private function set_locale() {
-
-		$plugin_i18n = new Easy_Image_Filters_i18n();
-
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -153,26 +116,9 @@ class Easy_Image_Filters {
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
-		$this->loader->add_action( 'attachment_fields_to_edit', $plugin_admin, 'easy_image_filters_attachment_fields_to_edit',10, 2 );
+		$this->loader->add_action( 'attachment_fields_to_edit', $plugin_admin, 'easy_image_filters_attachment_fields_to_edit', 10, 2 );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'easy_image_filters_admin_menu' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'init' );
-
-	}
-
-	/**
-	 * Register all of the hooks related to the public-facing functionality
-	 * of the plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 */
-	private function define_public_hooks() {
-
-		$plugin_public = new Easy_Image_Filters_Public( $this->get_plugin_name(), $this->get_version() );
-
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-
 	}
 
 	/**
@@ -214,5 +160,4 @@ class Easy_Image_Filters {
 	public function get_version() {
 		return $this->version;
 	}
-
 }

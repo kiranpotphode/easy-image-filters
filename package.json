@@ -1,0 +1,56 @@
+{
+	"name": "easy-image-filters",
+	"version": "1.1.0",
+	"private": true,
+	"description": "Add filters and effects to Media Library images and save the result as a new image.",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=24"
+	},
+	"files": [
+		"easy-image-filters.php",
+		"uninstall.php",
+		"index.php",
+		"admin/",
+		"!admin/css/*.scss",
+		"includes/",
+		"languages/",
+		"LICENSE.txt",
+		"readme.txt"
+	],
+	"scripts": {
+		"zip": "wp-scripts plugin-zip && node -e \"const Zip = require('adm-zip'); const zip = new Zip('easy-image-filters.zip'); zip.deleteFile('easy-image-filters/package.json'); zip.writeZip();\"",
+		"plugin-zip": "npm run zip",
+		"i18n:pot": "wp-env run cli --env-cwd=wp-content/plugins/easy-image-filters -- wp i18n make-pot . languages/easy-image-filters.pot --exclude=node_modules,vendor,tests,artifacts,admin/js/caman.full.min.js,admin/js/material.min.js",
+		"lint:js": "wp-scripts lint-js admin/js tests/e2e playwright.config.js eslint.config.cjs",
+		"lint:css": "wp-scripts lint-style \"admin/css/easy-image-filters-admin.{css,scss}\"",
+		"format:js": "wp-scripts format admin/js/easy-image-filters-admin.js tests/e2e playwright.config.js eslint.config.cjs",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:reset": "wp-env clean all",
+		"env:destroy": "wp-env destroy",
+		"env:logs": "wp-env logs",
+		"env:debug-log": "wp-env run cli -- sh -c \"tail -n 100 wp-content/debug.log 2>/dev/null || echo 'No debug.log yet (nothing logged).'\"",
+		"wp": "wp-env run cli wp",
+		"composer": "wp-env run cli --env-cwd=wp-content/plugins/easy-image-filters -- composer",
+		"lint:php": "wp-env run cli --env-cwd=wp-content/plugins/easy-image-filters -- composer lint",
+		"format:php": "wp-env run cli --env-cwd=wp-content/plugins/easy-image-filters -- composer format",
+		"test-env:start": "wp-env start --config=.wp-env.test.json",
+		"test-env:stop": "wp-env stop --config=.wp-env.test.json",
+		"test-env:wp": "wp-env run cli --config=.wp-env.test.json wp",
+		"test:php": "wp-env run cli --config=.wp-env.test.json --env-cwd=wp-content/plugins/easy-image-filters -- vendor/bin/phpunit",
+		"test:e2e": "playwright test"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "4.14.0",
+		"@playwright/test": "1.65.1",
+		"@wordpress/e2e-test-utils-playwright": "3.2.0",
+		"@wordpress/env": "12.1.0",
+		"@wordpress/scripts": "37.1.0"
+	},
+	"overrides": {
+		"qs": "6.16.0",
+		"serialize-javascript": "7.1.2",
+		"uuid": "11.1.1"
+	}
+}

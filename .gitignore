@@ -1,0 +1,25 @@
+# Local notes (not part of the plugin)
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+TODO.md
+docs/plan-*.md
+.claude/
+.cursor/
+.cursorrules
+.codex/
+.gemini/
+.github/copilot-instructions.md
+.mcp.json
+
+# Dependencies / wp-env
+node_modules/
+vendor/
+.phpunit.result.cache
+artifacts/
+easy-image-filters.zip
+.wp-env.override.json
+.wp-env.test.override.json
+.vscode/
+.idea/
